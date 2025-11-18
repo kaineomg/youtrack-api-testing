@@ -1,4 +1,4 @@
-package specifications;
+package specifications.request;
 
 import io.restassured.specification.RequestSpecification;
 

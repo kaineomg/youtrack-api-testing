@@ -1,11 +1,11 @@
 package tests;
 
-import base.BaseTest;
 import dto.CreatedIssue;
 import dto.Project;
 import org.testng.annotations.Test;
 import requests.CreateIssueRequest;
-import specifications.RequestSpecs;
+import specifications.request.RequestSpecs;
+import specifications.response.ResponseSpecs;
 import utils.CsvReader;
 import java.util.List;
 import java.util.Random;
@@ -44,7 +44,7 @@ public class IssueCreationTest extends BaseTest {
                 .when()
                 .post("/api/issues")
                 .then()
-                .statusCode(200)
+                .spec(ResponseSpecs.createIssueSpec())
                 .log().ifValidationFails()
                 .extract().as(CreatedIssue.class);
 
@@ -76,7 +76,7 @@ public class IssueCreationTest extends BaseTest {
                 .when()
                 .post("/api/issues")
                 .then()
-                .statusCode(400)
+                .spec(ResponseSpecs.createInvalidIssueSpec())
                 .log().all();
     }
 }

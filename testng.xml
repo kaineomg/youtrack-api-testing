@@ -23,9 +23,4 @@
         </classes>
     </test>
 
-    <test name="CleanUp">
-        <classes>
-            <class name="tests.CleanUpTest" />
-        </classes>
-    </test>
 </suite>

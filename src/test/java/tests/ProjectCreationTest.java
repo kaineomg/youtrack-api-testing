@@ -1,10 +1,11 @@
 package tests;
 
-import base.BaseTest;
 import dto.Project;
 import org.testng.annotations.*;
 import requests.ProjectRequest;
-import specifications.RequestSpecs;
+import specifications.request.RequestSpecs;
+import specifications.response.ResponseSpecs;
+
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
@@ -27,8 +28,8 @@ public class ProjectCreationTest extends BaseTest {
                 .when()
                 .post("/api/admin/projects")
                 .then()
+                .spec(ResponseSpecs.createProjectSpec())
                 .log().all()
-                .statusCode(200)
                 .extract().as(Project.class);
 
         CleanUpTest.projectIdToDelete = createdProject.getId();
@@ -55,8 +56,9 @@ public class ProjectCreationTest extends BaseTest {
                 .when()
                 .post("/api/admin/projects")
                 .then()
+                .spec(ResponseSpecs.createInvalidProjectSpec())
                 .log().all()
-                .statusCode(400)
+
                 .body("error", notNullValue())
                 .body("error_description", notNullValue());
     }

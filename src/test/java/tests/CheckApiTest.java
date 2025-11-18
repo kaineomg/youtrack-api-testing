@@ -1,8 +1,9 @@
 package tests;
 
-import base.BaseTest;
 import org.testng.annotations.Test;
-import specifications.RequestSpecs;
+import specifications.request.RequestSpecs;
+import specifications.response.ResponseSpecs;
+
 import static io.restassured.RestAssured.given;
 
 public class CheckApiTest extends BaseTest {
@@ -14,7 +15,7 @@ public class CheckApiTest extends BaseTest {
                 .when()
                 .get("/hub/api/rest/users")
                 .then()
-                .statusCode(200)
+                .spec(ResponseSpecs.apiTestSpec())
                 .log().all();
     }
 }
